@@ -1,0 +1,248 @@
+# Manuscript {.unnumbered}
+
+This appendix is the final manuscript.
+
+**Title:** Stem density drive intermediate disturbance hypothesis pantropically
+
+**Authors unordered**: Sylvain Schmitt, David Burslem, Ma. Genoveva Gatti, Andes Hamuraby Rozak, Natalia Bedrij, Verginia Wortel, data preparation team (Camille Piponiot-Laroche, Géraldine Derroire, Mithila Unkule), modelling team (Bruno Hérault), BioForest core team (Marielos Peña-Claros, Samuel Carvalho, Lucas José Mazzei de Freitas, Anand Roopsind, Plinio Sist, Irié Casimir Zo-Bi, Vivien Rossi, Dwinda Putri), Data contributors (to be listed)
+
+**Aim**: *?*
+
+**Cover letter**: ?
+
+## Affiliations
+
+## Abstract
+
+Disturbance is a major driver of tropical forest dynamics and biodiversity, yet the extent to which tree diversity follows the intermediate disturbance hypothesis (IDH) across tropical forests remains uncertain. Long-term data from experiments on selective logging of tropical forests provide an opportunity to test this hypothesis across a broad range of environmental conditions and disturbance intensities. Here, we investigate (1) whether tree species richness displays a transient peak or trough during post-logging recovery, and (2) whether the magnitude of these maxima or minima is related to logging intensity.
+
+We compiled longitudinal tree census data from 11 selectively logged tropical forest sites across South America, Africa and Asia, covering 15 to 36 years of post-logging recovery and conditional on the presence of a pre-logging inventory. The dataset includes 250-ha of logged forest plots, subdivided into standardised virtual 1-ha plots, with 211 plots retained for the analyses. We analysed both raw species richness and rarefied species richness, the latter standardised to values per 100 trees to account for temporal variation in stem density. We used a hierarchical Bayesian model to characterise long-term recovery trajectories while accounting for intermediate deviations, either positive or negative, in species richness. We then tested whether the magnitude of these intermediate changes was associated with logging intensity, measured as the proportion of basal area removed.
+
+Our results show that species richness does not follow a uniform, monotonic recovery trajectory after logging. Instead, intermediate increases and decreases in species richness are visible across sites and plots, although their magnitude and direction vary considerably. Importantly, the relationship between logging intensity and intermediate diversity changes depends on how species richness is measured. Increasing logging intensity is associated with stronger intermediate increases in raw species richness, whereas no consistent relationship is detected for rarefied species richness. This suggests that changes in stem density contribute substantially to the apparent intermediate diversity response.
+
+Overall, our findings reveal widespread but context-dependent intermediate diversity responses following selective logging. They highlight the importance of accounting for stem density when assessing disturbance--diversity relationships and suggest that intermediate diversity dynamics can occur over timescales relevant to tropical forest management.
+
+### Keywords
+
+*Keywords.*
+
+## Introduction
+
+Disturbance has a pervasive influence on tree population dynamics and forest diversity. Disturbance events vary in their frequency and magnitude through space and time, and forest stand structure, composition and diversity respond to these sources of variation (refs). Quantifying the effects of disturbance regime on forests is important because the frequency and intensity of large-scale disturbance events, such as wind storms, fire and drought, are increasing in response to human activity and climate change [@Seidl2017; @Thom2023]. Human-induced disturbance and degradation to tropical forests has resulted in reductions in canopy height, above-ground biomass and carbon density [@Bourgoin2024; @Zhu2026]. These changes induce feed-backs that may limit the capacity of forests to recover from disturbance, harm the delivery of ecosystem services to local communities and drive regional and global climate change.
+
+Logging is a pervasive disturbance factor for tropical forests globally. Recent reviews estimate that about 600 million ha (c. 40%) of tropical forests have been logged at least once [@Putz2022], and that about 60% of all tropical forests are covered by a management plan, which may include timber harvesting [@FAO2025]. Therefore effects of logging on measures of ecological diversity are important for understanding the role tropical forests play in protecting global biodiversity. Tree diversity responses to logging are highly variable, but meta-analyses suggest that values depend on intensity of logging disturbance, time since the last harvest, and whether management practices have been implemented to reduce the impacts of logging [@Clark2012; @Martin2015] [Dwinda's PhD work?]{.mark}.
+
+Predicting the effects of disturbance on tree diversity are challenging because of complex dependencies on temporal and spatial scale. The long-standing intermediate disturbance hypothesis (IDH) proposes that diversity peaks at the mid-point of ecological successions, or where communities are disturbed at intermediate frequency or intensity [@Connell1978; @Sheil2003]. Diversity is maximised under these circumstances because they represent opportunities for spatial or temporal coexistence of species of multiple successional stages. By contrast, highly disturbed sites, or recently disturbed patches, accommodate the few species able to arrive and establish in open conditions, and diversity in late succession declines through competitive exclusion (ref).
+
+The IDH has attracted criticism on the grounds that it has mixed empirical support (Fox
+
+Plan:
+
+- Disturbance is a pervasive phenomenon in forests around the world and has an impact on diversity. The relationship between disturbance and diversity is important because the frequency and intensity of many types of disturbance are increasing in response to human activity and climate change. Describe the broad-scale impacts of disturbance on tropical forests, such as loss of biomass, carbon storage and ecosystem services. The response of tropical forests to disturbance is particularly important for understanding and predicting how global biodiversity will respond to global change. Relevant papers include global products showing forest disturbance, especially in the tropics, for instance @Bourgoin2024 in Nature.
+
+- It is challenging to measure and predict the effects of disturbances on diversity at large scales. Theories predict patterns of response to disturbance in relation to the disturbance's intensity, duration and frequency (IDH). Papers: @Connell1978; @Sheil2003. The concept of IDH is contested, but remains widely used.
+
+- This is a particularly influential idea in tropical forest ecology, having received strong support following its publication in Paracou [@Molino2001]. It was recently updated by @Mirabel2020.
+
+- Other sites in tropical forests include the BCI [@Hubbell1999] and the Ghanaian sites [@Bongers2009].
+
+- The global applicability of the IDH remains unknown beyond these few sites because equivalent data sets have not been collated, and observations have mostly lacked control. Tropical forest logging experiments provide an opportunity to address this issue.
+
+- Paragraph on the BioForest/TmFO database. This is a new collation of data representing longitudinal tree census records from tropical forest experiments where defined logging treatments have been imposed, and forest recovery has been determined through periodic censuses on permanent plots.
+
+- Hypotheses/Research questions
+
+  - 1\. Tree diversity **declines** initially in response to logging, but then **increases** through time to an intermediate **maximum** value, after which it then **declines** in late succession.
+
+  - 2\. Tree diversity also shows a non-linear response to increased **intensity** of logging: **lightly logged** forests show a **transient increase** in tree diversity, but more **intensively logged** forests show a strong **negative** effect on diversity, which recovers through time towards the pre-logging value.
+
+# Materials and Methods
+
+## Sites
+
+The 11 study sites comprise a new compilation of longitudinal tree census records from tropical forest experiments in which defined logging treatments were imposed, and forest recovery was determined through periodic censuses on permanent plots. The sites comprise 9 sites in South America (Argentina: Misiones; Costa Rica: Tirimbina; Brazil: Iracema, Jari, Jenaro Herrera, Moju, Pad Limo, Tapajós Km114; French Guiana: Paracou), 1 site in Africa (Mbaiki in Central African Republic) and 1 site in Asia (SUAS in Malaysia) (Table 1). The sites range in latitude from 27°S to 11°N and in longitude from 84°W to 117°E. They are characterised by a subtropical to tropical climate, with annual precipitation ranging from 1,617 to 3,640 mm and dry seasons lasting from 37 to 177 days [@Abatzoglou2018]. Selective logging happened in all sites with [X%]{.mark} sites including reduced impact logging practices and [X%]{.mark} sites with additional practices. All sites include pre-logging inventories. Depending on the site, plot areas range from 0.25 to 6.25 hectares, with a total sampled area ranging from 7 to 56 hectares (see Table 1). To facilitate comparison, the plots were virtually pooled or subdivided into standard 1-hectare plots. All trees with a diameter at breast height (DBH) above 10 cm (except in Jari where the minimum DBH was 20 cm) were inventoried and then spatialised before botanical identification. Their diameters were regularly measured, with 4 to 30 censuses conducted over 15 to 36 years post-logging. The 11 study sites were selected from a larger pool of 31 sites in tropical forests ([see Table SX]{.mark}). However, to ensure correct assessment of lost diversity per plot and the short term dynamics of diversity after logging, we focused on sites with more than one logged plot and several censuses shortly after logging, with a minimum of two censuses, and the presence of pre-logging inventories. Within each site, we focused on logged plots by removing control plots and 1-ha subplots without lost basal area.
+
+```{r sites}
+#| label: fig-1
+#| fig-cap: 'Figure 1. Global distribution of the 11 study sites.'
+knitr::include_graphics("figures/sites.png")
+```
+
+**Table 1.** Site details, including site name, experiment duration post-logging in years (e.g. not including pre-logging inventories when present), total and logged plot area in hectares, the mean total number of censuses per plot, the minimum diameter of censuses in centimetres, total precipitation in millimetres and the length of the dry season in days.
+
+| Site | Duration post-logging (yr) | Total and logged area (ha) | Censuses (#) | Min diameter (cm) | Precipitation (mm) | Dry season length (days) |
+|----|----|----|----|----|----|----|
+| Mbaiki | 36 | 40 (28) | 30 | 10 | 1617 | 127 |
+| Iracema | 19 | 30 (30) | 6 | 10 | 1903 | 131 |
+| Jari | 26 | 40 (36) | 7 | 20 | 2437 | 116 |
+| Jenaro Herrera | 15 | 9 (7) | 6 | 10 | 2597 | 44 |
+| Misiones | 20 | 18 (14) | 7 | 10 | 1721 | 109 |
+| Moju | 18 | 11 (11) | 4 | 10 | 2527 | 148 |
+| Pad Limo | 20 | 28 (28) | 4 | 10 | 1864 | 129 |
+| Paracou | 36 | 94 (56) | 22 | 10 | 2917 | 94 |
+| Tapajos Km114 | 30 | 15 (12) | 21 | 10 | 1839 | 146 |
+| Tirimbina | 31 | 9 (9) | 11 | 10 | 3640 | 62 |
+| SUAS | 23 | 20 (16) | 12 | 10 | 2509 | 56 |
+
+## Ecosystem metrics
+
+First, the principal investigator of each study site harmonised the inventory data, taxonomy and units. All the taxonomic information from the original sites was then combined, resulting in 6,678 species names before cleaning. Spurious names were manually identified, after which most species were cleaned using World Flora Online [@Borsch2020] as the reference taxonomic backbone and dealing with misspellings. The remaining unmatched species were manually curated dealing with synonymy, resulting in 4,070 cleaned species names. Data were then aggregated per site using the same procedure, including (i) data cleaning, (ii) diameter corrections, and (iii) calculation of forest diversity and structure metrics. The cleaning process involved removing diameters smaller than the site's diameter cut-off, eliminating duplicate measurements, addressing multistems, eliminating dead trees and retaining only trees by removing palms, ferns, vines and lianas. Additionally, a single scientific name was assigned to each tree. Diameter corrections involved interpolating missing measurements and smoothing excessive diameter changes. Taper correction was not included as it was found to overcorrect diameter trajectories when using the equations of @Cushman2014; @Cushman2021. Forest diversity metrics were computed using raw and rarefied species richness, whereas forest structure metric relied on basal area. We investigated raw species richness, which is the total number of species, which may be biased by the number of stems and the number of trees identified at species level, as well as the expertise of the botanists in space and time. We also investigated rarefied species richness, using a jackknife procedure to build rarefaction curves and to express species richness as equivalent to 100 trees, corrected for variation in the number of stems over time.
+
+## Model
+
+We modelled the recovery of species richness over time using a model derived from the common framework for modelling the recovery of disturbed tropical forests [@Maurent2023]. The recovery trajectory of species *richness* over *time* after disturbance is modelled using a long-term process $LTP$ of recovery and a short-term process $STP$ that allows for intermediate extremes (minimums or maximums) of species *richness* at intermediate times (Fig. 2). This results in the following equation:
+
+$$
+\log(richness) \sim N(\log[\mu(t)],\ \sigma)
+$$
+
+$$
+\log[\mu(t)] = \theta_{plot} \times [\phi_{plot} + LTP(t) \times (1 - \phi_{plot}) + STP(t)]
+$$
+
+With $\theta_{plot}$ the plot asymptotic value of *species* *richness* fitted against plot predisturbance species richness; $\phi_{plot}$ the plot remaining value of species *richness* relative to the plot asymptotic value just after disturbance (e.g. $(1 - \phi_{plot})$ corresponds to disturbance relative intensity); $\mu$ the mean expected value of *species* *richness* in time after disturbance, and $\sigma$ the unexplained residual variation.
+
+The long-term process $LTP$ recovery over time $t$ after disturbance is modelled using an exponential recovery with a constant plot relative recovery rate $\lambda_{plot}$ as follow:
+
+$$
+LTP(t) = 1 - e^{- \lambda_{plot} \times t}
+$$
+
+The short-term process $STP$ that allows for intermediate extremes (minimums or maximums) of *species* *richness* at intermediate times is modelled using extremes timing parameters at the site level $\tau_{site}$ and intensity parameters at the plot level $\delta_{plot}$, as follows:
+
+$$
+STP(t) = \delta_{plot} \times \left(\frac{t}{\tau_{site}} \times e^{1 - \frac{t}{\tau_{site}}}\right)^{2}
+$$
+
+We used hyperlaw normal distributions for parameters $\lambda_{plot}$ of plot relative recovery rate plot and $\tau_{site}$ extremes timing parameters at the site level site with means values $\mu_{\lambda}$ and $\mu_{\tau}$, and variances $\sigma_{\lambda}$ and $\sigma_{\tau}$. The full model with associated priors is further described in [SI note]{.mark}.
+
+The relationship between observed basal area loss $BA\ loss$ and the plot-level intermediate disturbance parameter $\delta_{plot}$ was tested a posteriori across sites, so that $BA\ loss$ could not influence plot-level $\delta_{plot}$ inference. Although the Intermediate Disturbance Hypothesis predicts a hump-shaped (e.g. quadratic) response, we used simple linear regression because our limited sample and relatively low disturbance intensities did not adequately cover the range needed to resolve such a curve. The fitted relationship should therefore be interpreted as a local approximation, possibly of the ascending limb, and not extrapolated to higher intensities.
+
+```{r model}
+#| label: fig-2
+#| fig-cap: 'Figure 2. Schematic representation of modelling of species richness over time following a selective logging disturbance. The x-axis represents the number of years post-disturbance. The green lines represent the modelled trajectory of either raw or rarefied species richness. The transparency of the lines represents the height of the intermediate diversity maximums, as described by the intermediate disturbance hypothesis below. The trajectory is modelled using the adapted common framework for modelling recovery in disturbed tropical forests (see the Methods section for details). Here, $\delta_{plot}$ represents the diversity extremes (minimums or maximums) at the intermediate stage of the recovery trajectory. A positive $\delta_{plot}$ directly represents the hypothesis **H~1~** that an intermediate maximum of diversity will be observed over time. Similarly, positive relationship between $\delta_{plot}$ and observed basal area loss $BA\ loss$ directly represents the hypothesis **H~2~** that the intermediate maximum of diversity is driven by increasing disturbance intensity.'
+knitr::include_graphics("figures/sites.png")
+```
+
+We used a Bayesian method with the Stan language [@Carpenter2017] and the *cmdstanr* package [@Gabry2024] in the R environment [@RCoreTeam2024] to infer parameters.
+
+## Sensitivity analysis
+
+We further explored the role of plot area in model sensitivity. For this, we focused on the Paracou and Mbaiki sites, whose original plots are 6.25 and 4 ha respectively, and virtually subdivided them into adjacent plots of 4, 2, 1, 0.5 and 0.25 ha (for reference, the main analyses were conducted using 1-ha virtual plots). We reran the model with rarefied species richness for each size and assessed the sign, significance, strength, and uncertainty of the post hoc linear model with basal area loss $BA\ loss$.
+
+# Results
+
+We used 2,876 values for each raw or rarefied species richness across 211 plots belonging to 11 sites. Bayesian inference of the species richness recovery curves model converged correctly with a good mixture of chains for most of the plot-level intermediate disturbance parameter $\delta_{plot}$. The plot asymptotic value of *species* *richness* ranged from 22 to 65 species per 100 trees in 1-ha plots for rarefied richness, with a plot-level intermediate disturbance parameter $\delta_{plot}$ ranging from -18% to 46% at a timing from 11 to 38 years (Fig. 3).
+
+## Temporal trajectories of species richness following logging
+
+Species richness trajectories following selective logging varied across plots and study sites, with contrasting patterns emerging from raw and rarefied species richness estimates (Fig. 3). The hierarchical recovery model captured these temporal dynamics across the 11 study sites, accounting for both long-term recovery and intermediate deviations from the expected recovery trajectory. Across sites, species richness did not recover uniformly or monotonically after logging. Instead, the model identified both temporary increases and temporary decreases during recovery, whose magnitude and direction varied among plots and sites. Increases were detected in 89 cases for rarefied richness (9 significant) and 134 for raw richness (26 significant), while decreases were detected in 122 cases for rarefied richness (10 significant) and 77 for raw richness (24 significant). These intermediate dynamics were apparent in both raw and rarefied species richness, although the strength of the patterns differed between metrics.
+
+```{r trajs}
+#| label: fig-3
+#| fig-cap: 'Figure 3. The trajectories of species richness response over time following a selective logging disturbance are shown across continents, sites and plots. The x-axis represents the number of years post-disturbance and the y-axis represents either rarefied (left) or raw (right) species richness. The lines represent the modelled recovery trajectories, while the points show the observations.'
+knitr::include_graphics("figures/trajectories.png")
+```
+
+## Relationship between disturbance intensity and intermediate species richness
+
+The magnitude of intermediate changes in species richness, for raw richness, was related to logging intensity, as measured by the proportion of basal area removed (Fig. 4). The relationship between basal area loss and intermediate species richness deviations was examined for both raw and rarefied species richness. The direction and strength of this relationship differed between raw and rarefied richness. In particular, increasing logging intensity was associated with stronger intermediate increases in species richness for raw species richness (slope = 0.544, p\<0.001, R^2^=0.15, n=211) but not for rarefied species richness (slope = 0.0436, p=0.287, R^2^\<0.01, n=211). The relationship also varied among study sites (Fig. S1), indicating that the response of tree diversity to logging intensity was not fully consistent across tropical forests. The sensitivity analysis conducted at Paracou and Mbaiki further explored the influence of plot size on the relationship between logging intensity and intermediate changes in rarefied species richness (Fig. S2). The estimated relationships remained consistent across spatial scales, suggesting that this relationship is robust to plot size at these two sites.
+
+```{r h2}
+#| label: fig-4
+#| fig-cap: 'Figure 4. Relationships of species richness intermediate increase or decrease with disturbance intensity. The x-axis represents the disturbance intensity with basal area lost (BA loss in %) and the y-axis represents the relative intermediate increase or decrease of species richness after logging for either rarefied (left) or raw (right) species richness. The lines represent the modelled linear regression, while the points show the observations per plot and sites. See Fig. S1 for regression per site and Fig. S2 for a sensitivity analysis of the plot size effect with Paracou and Mbaiki.'
+knitr::include_graphics("figures/regression_global.png")
+```
+
+## Timing of intermediate species richness deviations and sensitivity to plot size
+
+The timing of intermediate species richness deviations varied among study sites (Fig. 5). Model estimates revealed differences in the timing of intermediate maxima or minima across sites, with associated uncertainty intervals indicating variable levels of confidence in these estimates. However, most timing overlapped the 30-year reference interval corresponding to the mean timing of second logging cycles in forest concessions.
+
+```{r tau}
+#| label: fig-5
+#| fig-cap: 'Figure 5. Timing of species richness intermediate increase or decrease in years. Each line represents the inferred timing of rarefied species richness intermediate increase or decrease per site in years with points representing the median value, thick line the 50% confidence interval and thin line the 90% confidence interval. The 30 years vertical line represents the mean timing of second logging cycles of forest concessions in the countries of the experiments.'
+knitr::include_graphics("figures/tau.png")
+```
+
+# Discussion
+
+- **1. Intermediate responses occur, but are not the rule**
+
+  - Raw richness: 134 increases and 77 decreases, 50 of them significant (24%).
+
+  - Rarefied richness: 89 increases and 122 decreases, only 19 significant (9%).
+
+  - Compare with @Molino2001, @Bongers2009, @Hubbell1999 and @Mirabel2020.
+
+- **2. The apparent support for IDH depends on the metric**
+
+  - BA loss predicts raw deviations (slope = 0.544, R² = 0.15) but not rarefied ones (slope = 0.044, p = 0.287).
+
+  - Likely explanation: a post-logging recruitment pulse adds stems, and therefore species.
+
+  - Ecological meaning: gains in species richness per hectare may reflect more stems rather than greater diversity for a given number of trees.
+
+- **3. Context matters**
+
+  - Most variation in raw deviations remains unexplained by BA loss.
+
+  - Candidate drivers, not tested here: regional species pool, climate, logging practices, post-logging treatments.
+
+  - Spatial scale: the relationship held across plot sizes at Paracou and Mbaiki.
+
+- **4. Timing relative to cutting cycles**
+
+  - Many estimated timings overlap 30 years, so forests may still be in a transient state at second logging.
+
+  - Uncertainty is wide, and overlap is not evidence that the timings match.
+
+- **5. Limitations and perspectives**
+
+  - Low disturbance intensities, so the hump-shaped prediction cannot be fully tested.
+
+  - Uneven census length and frequency, and uneven geographic coverage.
+
+  - Post-hoc regression ignores uncertainty in δ_plot.
+
+  - Next steps: species composition (Camille), functional traits (Bruno), a wider intensity gradient.
+
+- **Closing message:** transient richness gains after logging should not be read as conservation gains without accounting for stem density and species composition.
+
+# Acknowledgements
+
+- CESAB
+
+- Funding of searchers and PIs
+
+- Field people - general statement & SI acknowledgements
+
+- PIs not included as authors (excluded sites refusing authorship)
+
+- Name of the last funder of measurements
+
+- SI acknowledgements?
+
+# Code and data
+
+- [*Data?*]{.mark}
+
+- Data preparation (species, environment, aggregation), modelling, diversity and sensitivity links or all in one in a super github with subdirectories plus DOI in Zenodo
+
+# References
+
+::: {#refs}
+:::
+
+# Supplementary Materials
+
+```{r s1}
+#| label: fig-s1
+#| fig-cap: 'Figure S1. Relationships of species richness intermediate increase or decrease with disturbance intensity per site. The x-axis represents the disturbance intensity with basal area lost (BA list in %) and the y-axis represents the relative intermediate increase or decrease of species richness after logging for either rarefied (red) or raw (blue) species richness. The lines represent the modelled linear regression, while the points show the observations per plot.'
+knitr::include_graphics("figures/regression_site.png")
+```
+
+```{r s2}
+#| label: fig-s2
+#| fig-cap: 'Figure S2. Relationships of species richness intermediate increase or decrease with disturbance intensity per site with a sensitivity analysis of the plot size effect for Paracou and Mbaiki. The x-axis represents the disturbance intensity with basal area lost (BA list in %) and the y-axis represents the relative intermediate increase or decrease of species richness after logging for rarefied species richness. The lines represent the modelled linear regression, while the points show the observations per plot and sites (Mbaiki red, Paracou blue) per plot size (from 0.25 to 6.25-ha).'
+knitr::include_graphics("figures/sensitivity.png")
+```

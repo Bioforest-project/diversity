@@ -170,19 +170,30 @@
     ]
   },
   {
-    "objectID": "96_figures.html",
-    "href": "96_figures.html",
+    "objectID": "91_figures.html",
+    "href": "91_figures.html",
     "title": "Figures",
     "section": "",
-    "text": "Trajectories\nForge to prepare manuscript figures.\nCode\ng &lt;- read_tsv(\"data/derived_data/trajectories.tsv\") |&gt; \n  ggplot(aes(rel_year, y, col = paste(site, plot))) +\n  geom_point(\n    data = read_tsv(\"data/derived_data/data.tsv\") |&gt; \n      select(rel_year, site, plot, dist_obs, diversity_q0_sp, diversity_q0_sp_rar) |&gt; \n      rename(Raw = diversity_q0_sp, Rarefied = diversity_q0_sp_rar) |&gt; \n      pivot_longer(cols = Raw:Rarefied, names_to = \"type\", values_to = \"y\"),\n    alpha = .5\n  ) +\n  geom_line() +\n  ggh4x::facet_grid2(site ~ type, scales = \"free_y\", independent = \"y\") +\n  theme_bw() +\n  xlab(expression(\"Time post logging\" ~ \"[ yr ]\")) +\n  ylab(expression(\"Species richness\" ~ \"[\" ~ N ~ ha^{\n    -1\n  } ~ \"100 trees\"^{\n    -1\n  } ~ \"]\")) +\n  geom_vline(xintercept = 0) +\n  scale_color_manual(\n    guide = \"none\",\n    values = rainbow(242, s = .6, v = .9)[sample(1:242, 242)]\n  )\ncowplot::save_plot(\"figures/trajectories.png\",\n                   plot = g,\n                   base_width = 8,\n                   base_height = 10,\n                   dpi = 300,\n                   bg = \"white\"\n)\ng\n\n\n\n\n\nFig 3: The trajectories of species diversity recovery over time following a selective logging disturbance are shown across continents, sites and plots. The x-axis represents the number of years post-disturbance and the y-axis represents either rarefied (left) or raw (right) species richness. The lines represent the modelled recovery trajectories, while the points show the observations.",
+    "text": "Sites\nForge to prepare manuscript figures.\nCode\nsites &lt;- read_tsv(\"data/derived_data/data.tsv\") |&gt; \n  select(site) |&gt; \n  unique()\nsites &lt;- googlesheets4::read_sheet(\"https://docs.google.com/spreadsheets/d/1fq2owxMBLBwwibcdw2uQQFxnIhsMbaH4Qcj_xUwVvSQ/edit?gid=0#gid=0\", col_types = \"c\") |&gt; \n  filter(site %in% c(sites$site, \"Pad Limo Jatoba\")) |&gt; \n  select(site, latitude, longitude) |&gt; \n  group_by(site) |&gt; \n  mutate_all(as.numeric) |&gt; \n  summarise_all(mean, na.rm = TRUE) |&gt; \n  mutate(site = ifelse(site == \"Pad Limo Jatoba\", \"PAD Limo\", site)) |&gt; \n  mutate(site = ifelse(site == \"Tapajos Km114\", \"Tapajos\", site)) |&gt; \n  st_as_sf(coords = c(\"longitude\", \"latitude\"), crs = 4326)\nbg &lt;- maptiles::get_tiles(st_as_sfc(st_bbox(sites)),\n                          provider = \"Esri.WorldImagery\", zoom = 4)\ng &lt;- ggplot(sites) +\n  tidyterra::geom_spatraster_rgb(data = bg, alpha = .8) +\n  ggrepel::geom_text_repel(\n    data = sites, aes(label = site, geometry = geometry), \n    stat = \"sf_coordinates\"\n  ) +\n  geom_sf() +\n  coord_sf() +\n  theme_bw() +\n  xlab(\"Longitude\") +\n  ylab(\"Latitude\")\n\ncowplot::save_plot(\"figures/sites.png\",\n                   plot = g,\n                   base_width = 8,\n                   base_height = 4,\n                   dpi = 300,\n                   bg = \"white\"\n)\ng\n\n\n\n\n\nFig 1. Global distribution of the 11 study sites.",
     "crumbs": [
       "Appendices",
       "Figures"
     ]
   },
   {
-    "objectID": "96_figures.html#global-regression",
-    "href": "96_figures.html#global-regression",
+    "objectID": "91_figures.html#trajectories",
+    "href": "91_figures.html#trajectories",
+    "title": "Figures",
+    "section": "Trajectories",
+    "text": "Trajectories\n\n\nCode\ng &lt;- read_tsv(\"data/derived_data/trajectories.tsv\") |&gt; \n  ggplot(aes(rel_year, y, col = paste(site, plot))) +\n  geom_point(\n    data = read_tsv(\"data/derived_data/data.tsv\") |&gt; \n      select(rel_year, site, plot, dist_obs, diversity_q0_sp, diversity_q0_sp_rar) |&gt; \n      rename(Raw = diversity_q0_sp, Rarefied = diversity_q0_sp_rar) |&gt; \n      pivot_longer(cols = Raw:Rarefied, names_to = \"type\", values_to = \"y\"),\n    alpha = .5\n  ) +\n  geom_line() +\n  ggh4x::facet_grid2(site ~ type, scales = \"free_y\", independent = \"y\") +\n  theme_bw() +\n  xlab(expression(\"Time post logging\" ~ \"[ yr ]\")) +\n  ylab(expression(\"Species richness\" ~ \"[\" ~ N ~ ha^{\n    -1\n  } ~ \"100 trees\"^{\n    -1\n  } ~ \"]\")) +\n  geom_vline(xintercept = 0) +\n  scale_color_manual(\n    guide = \"none\",\n    values = rainbow(242, s = .6, v = .9)[sample(1:242, 242)]\n  )\ncowplot::save_plot(\"figures/trajectories.png\",\n                   plot = g,\n                   base_width = 8,\n                   base_height = 10,\n                   dpi = 300,\n                   bg = \"white\"\n)\ng\n\n\n\n\n\nFig 3: The trajectories of species diversity recovery over time following a selective logging disturbance are shown across continents, sites and plots. The x-axis represents the number of years post-disturbance and the y-axis represents either rarefied (left) or raw (right) species richness. The lines represent the modelled recovery trajectories, while the points show the observations.",
+    "crumbs": [
+      "Appendices",
+      "Figures"
+    ]
+  },
+  {
+    "objectID": "91_figures.html#global-regression",
+    "href": "91_figures.html#global-regression",
     "title": "Figures",
     "section": "Global regression",
     "text": "Global regression\n\n\nCode\ng &lt;- read_tsv(\"data/derived_data/pars.tsv\") |&gt; \n  mutate(dist = dist_obs * 100, \n         delta = median * 100) |&gt; \n  ggplot(aes(dist_obs * 100, median * 100)) +\n  geom_point(aes(col = site)) +\n  theme_bw() +\n  scale_color_discrete() +\n  theme(legend.position = \"bottom\") +\n  xlab(\"BA lost [%]\") +\n  ylab(delta[~Diversity] ~ \"[ % ]\") +\n  facet_wrap(~ type) +\n  ggpmisc::stat_poly_line() +\n  ggpmisc::stat_poly_eq(ggpmisc::use_label(\"eq\", \"adj.R2\", \"P\", \"n\", sep = \"*\\\"; \\\"*\")) +\n  scale_color_discrete(\"\")\ncowplot::save_plot(\"figures/regression_global.png\",\n                   plot = g,\n                   base_width = 8,\n                   base_height = 5,\n                   dpi = 300,\n                   bg = \"white\"\n)\ng\n\n\n\n\n\nFig 4: Caption.",
@@ -192,8 +203,8 @@
     ]
   },
   {
-    "objectID": "96_figures.html#sites-regressions",
-    "href": "96_figures.html#sites-regressions",
+    "objectID": "91_figures.html#sites-regressions",
+    "href": "91_figures.html#sites-regressions",
     "title": "Figures",
     "section": "Sites regressions",
     "text": "Sites regressions\n\n\nCode\ng &lt;- read_tsv(\"data/derived_data/pars.tsv\") |&gt; \n  mutate(dist = dist_obs * 100, \n         delta = median * 100) |&gt; \n  ggplot(aes(dist_obs, median, col = type)) +\n  geom_point() +\n  theme_bw() +\n  facet_wrap(~site) +\n  geom_smooth(method = \"lm\", formula = y ~ 1 + x) +\n  xlab(\"BA lost [%]\") +\n  ylab(delta[~Diversity] ~ \"[ % ]\") +\n  ggpubr::stat_cor(p.accuracy = 0.001) +\n  theme(legend.position = \"bottom\") +\n  scale_color_discrete(\"\")\ncowplot::save_plot(\"figures/regression_site.png\",\n                   plot = g,\n                   base_width = 8,\n                   base_height = 8,\n                   dpi = 300,\n                   bg = \"white\"\n)\ng\n\n\n\n\n\nFig 5: Caption.",
@@ -203,8 +214,8 @@
     ]
   },
   {
-    "objectID": "96_figures.html#sensitivity",
-    "href": "96_figures.html#sensitivity",
+    "objectID": "91_figures.html#sensitivity",
+    "href": "91_figures.html#sensitivity",
     "title": "Figures",
     "section": "Sensitivity",
     "text": "Sensitivity\n\n\nCode\ng &lt;- read_tsv(\"data/derived_data/sensitivity_delta_rec.tsv\") |&gt;\n  na.omit() |&gt;\n  ggplot(aes(dist_obs * 100, median * 100)) +\n  geom_point(aes(col = site)) +\n  ggpmisc::stat_poly_line() +\n  ggpmisc::stat_poly_eq(ggpmisc::use_label(\"eq\", \"adj.R2\", sep = \"*\\\"; \\\"*\"),\n                        label.y = 0.9) +\n  ggpmisc::stat_poly_eq(ggpmisc::use_label(\"P\", \"n\", sep = \"*\\\"; \\\"*\"),\n                        label.y = 0.8) +\n  theme_bw() +\n  facet_wrap(~ paste0(area, \"-ha\")) +\n  xlab(\"BA lost [%]\") +\n  ylab(delta[~Diversity] ~ \"[ % ]\") +\n  theme(legend.position = \"bottom\") +\n  scale_color_discrete(\"\")\ncowplot::save_plot(\"figures/sensitivity.png\",\n                   plot = g,\n                   base_width = 8,\n                   base_height = 8,\n                   dpi = 300,\n                   bg = \"white\"\n)\ng\n\n\n\n\n\nFig 5: Caption.",
@@ -214,8 +225,8 @@
     ]
   },
   {
-    "objectID": "96_figures.html#intermediate-maximum-timing",
-    "href": "96_figures.html#intermediate-maximum-timing",
+    "objectID": "91_figures.html#intermediate-maximum-timing",
+    "href": "91_figures.html#intermediate-maximum-timing",
     "title": "Figures",
     "section": "Intermediate maximum timing",
     "text": "Intermediate maximum timing\n\n\nCode\ndata &lt;- read_tsv(\"data/derived_data/data.tsv\")\nind &lt;- data |&gt;\n  select(site, sitenum, plot, plotnum, dist_obs) |&gt;\n  unique()\ng &lt;- file.path(\"chains\", \"rarefied\") |&gt; \n  list.files(full.names = TRUE) |&gt; \n  as_cmdstan_fit() |&gt; \n  (\\(x) x$summary(\"tau0_s\"))() |&gt; \n  separate(variable, c(\"variable\", \"s\", \"sitenum\"), convert = TRUE) |&gt;\n  select(-s) |&gt;\n  left_join(select(ind, site, sitenum)) |&gt;\n  mutate_at(c(\"median\", \"q5\", \"q95\"), ~ . + 3) |&gt;\n  ggplot(aes(median, reorder(site, median))) +\n  geom_vline(xintercept = c(0, 30), col = \"darkgrey\") +\n  geom_segment(aes(\n    x = (median - sd),\n    xend = (median + sd)\n  )) +\n  geom_segment(aes(x = q5, xend = q95), size = .1) +\n  geom_point() +\n  theme_bw() +\n  xlab(expression(tau ~ \"[ yr ]\")) +\n  ylab(\"\")\ncowplot::save_plot(\"figures/tau.png\",\n                   plot = g,\n                   base_width = 6,\n                   base_height = 4,\n                   dpi = 300,\n                   bg = \"white\"\n)\ng\n\n\n\n\n\nFig 6: Caption.",
@@ -225,8 +236,118 @@
     ]
   },
   {
-    "objectID": "97_meeting.html",
-    "href": "97_meeting.html",
+    "objectID": "92_msc.html",
+    "href": "92_msc.html",
+    "title": "Manuscript",
+    "section": "",
+    "text": "Affiliations\nThis appendix is the final manuscript.\nTitle: Stem density drive intermediate disturbance hypothesis pantropically\nAuthors unordered: Sylvain Schmitt, David Burslem, Ma. Genoveva Gatti, Andes Hamuraby Rozak, Natalia Bedrij, Verginia Wortel, data preparation team (Camille Piponiot-Laroche, Géraldine Derroire, Mithila Unkule), modelling team (Bruno Hérault), BioForest core team (Marielos Peña-Claros, Samuel Carvalho, Lucas José Mazzei de Freitas, Anand Roopsind, Plinio Sist, Irié Casimir Zo-Bi, Vivien Rossi, Dwinda Putri), Data contributors (to be listed)\nAim: ?\nCover letter: ?",
+    "crumbs": [
+      "Appendices",
+      "Manuscript"
+    ]
+  },
+  {
+    "objectID": "92_msc.html#abstract",
+    "href": "92_msc.html#abstract",
+    "title": "Manuscript",
+    "section": "Abstract",
+    "text": "Abstract\nDisturbance is a major driver of tropical forest dynamics and biodiversity, yet the extent to which tree diversity follows the intermediate disturbance hypothesis (IDH) across tropical forests remains uncertain. Long-term data from experiments on selective logging of tropical forests provide an opportunity to test this hypothesis across a broad range of environmental conditions and disturbance intensities. Here, we investigate (1) whether tree species richness displays a transient peak or trough during post-logging recovery, and (2) whether the magnitude of these maxima or minima is related to logging intensity.\nWe compiled longitudinal tree census data from 11 selectively logged tropical forest sites across South America, Africa and Asia, covering 15 to 36 years of post-logging recovery and conditional on the presence of a pre-logging inventory. The dataset includes 250-ha of logged forest plots, subdivided into standardised virtual 1-ha plots, with 211 plots retained for the analyses. We analysed both raw species richness and rarefied species richness, the latter standardised to values per 100 trees to account for temporal variation in stem density. We used a hierarchical Bayesian model to characterise long-term recovery trajectories while accounting for intermediate deviations, either positive or negative, in species richness. We then tested whether the magnitude of these intermediate changes was associated with logging intensity, measured as the proportion of basal area removed.\nOur results show that species richness does not follow a uniform, monotonic recovery trajectory after logging. Instead, intermediate increases and decreases in species richness are visible across sites and plots, although their magnitude and direction vary considerably. Importantly, the relationship between logging intensity and intermediate diversity changes depends on how species richness is measured. Increasing logging intensity is associated with stronger intermediate increases in raw species richness, whereas no consistent relationship is detected for rarefied species richness. This suggests that changes in stem density contribute substantially to the apparent intermediate diversity response.\nOverall, our findings reveal widespread but context-dependent intermediate diversity responses following selective logging. They highlight the importance of accounting for stem density when assessing disturbance–diversity relationships and suggest that intermediate diversity dynamics can occur over timescales relevant to tropical forest management.\n\nKeywords\nKeywords.",
+    "crumbs": [
+      "Appendices",
+      "Manuscript"
+    ]
+  },
+  {
+    "objectID": "92_msc.html#introduction",
+    "href": "92_msc.html#introduction",
+    "title": "Manuscript",
+    "section": "Introduction",
+    "text": "Introduction\nDisturbance has a pervasive influence on tree population dynamics and forest diversity. Disturbance events vary in their frequency and magnitude through space and time, and forest stand structure, composition and diversity respond to these sources of variation (refs). Quantifying the effects of disturbance regime on forests is important because the frequency and intensity of large-scale disturbance events, such as wind storms, fire and drought, are increasing in response to human activity and climate change (Seidl2017?; Thom2023?). Human-induced disturbance and degradation to tropical forests has resulted in reductions in canopy height, above-ground biomass and carbon density (Bourgoin2024?; Zhu2026?). These changes induce feed-backs that may limit the capacity of forests to recover from disturbance, harm the delivery of ecosystem services to local communities and drive regional and global climate change.\nLogging is a pervasive disturbance factor for tropical forests globally. Recent reviews estimate that about 600 million ha (c. 40%) of tropical forests have been logged at least once (Putz2022?), and that about 60% of all tropical forests are covered by a management plan, which may include timber harvesting (FAO2025?). Therefore effects of logging on measures of ecological diversity are important for understanding the role tropical forests play in protecting global biodiversity. Tree diversity responses to logging are highly variable, but meta-analyses suggest that values depend on intensity of logging disturbance, time since the last harvest, and whether management practices have been implemented to reduce the impacts of logging (Clark2012?; Martin2015?) Dwinda’s PhD work?.\nPredicting the effects of disturbance on tree diversity are challenging because of complex dependencies on temporal and spatial scale. The long-standing intermediate disturbance hypothesis (IDH) proposes that diversity peaks at the mid-point of ecological successions, or where communities are disturbed at intermediate frequency or intensity (Connell1978?; Sheil2003?). Diversity is maximised under these circumstances because they represent opportunities for spatial or temporal coexistence of species of multiple successional stages. By contrast, highly disturbed sites, or recently disturbed patches, accommodate the few species able to arrive and establish in open conditions, and diversity in late succession declines through competitive exclusion (ref).\nThe IDH has attracted criticism on the grounds that it has mixed empirical support (Fox\nPlan:\n\nDisturbance is a pervasive phenomenon in forests around the world and has an impact on diversity. The relationship between disturbance and diversity is important because the frequency and intensity of many types of disturbance are increasing in response to human activity and climate change. Describe the broad-scale impacts of disturbance on tropical forests, such as loss of biomass, carbon storage and ecosystem services. The response of tropical forests to disturbance is particularly important for understanding and predicting how global biodiversity will respond to global change. Relevant papers include global products showing forest disturbance, especially in the tropics, for instance (Bourgoin2024?) in Nature.\nIt is challenging to measure and predict the effects of disturbances on diversity at large scales. Theories predict patterns of response to disturbance in relation to the disturbance’s intensity, duration and frequency (IDH). Papers: (Connell1978?); (Sheil2003?). The concept of IDH is contested, but remains widely used.\nThis is a particularly influential idea in tropical forest ecology, having received strong support following its publication in Paracou (Molino2001?). It was recently updated by (Mirabel2020?).\nOther sites in tropical forests include the BCI (Hubbell1999?) and the Ghanaian sites (Bongers2009?).\nThe global applicability of the IDH remains unknown beyond these few sites because equivalent data sets have not been collated, and observations have mostly lacked control. Tropical forest logging experiments provide an opportunity to address this issue.\nParagraph on the BioForest/TmFO database. This is a new collation of data representing longitudinal tree census records from tropical forest experiments where defined logging treatments have been imposed, and forest recovery has been determined through periodic censuses on permanent plots.\nHypotheses/Research questions\n\n1. Tree diversity declines initially in response to logging, but then increases through time to an intermediate maximum value, after which it then declines in late succession.\n2. Tree diversity also shows a non-linear response to increased intensity of logging: lightly logged forests show a transient increase in tree diversity, but more intensively logged forests show a strong negative effect on diversity, which recovers through time towards the pre-logging value.",
+    "crumbs": [
+      "Appendices",
+      "Manuscript"
+    ]
+  },
+  {
+    "objectID": "92_msc.html#sites",
+    "href": "92_msc.html#sites",
+    "title": "Manuscript",
+    "section": "Sites",
+    "text": "Sites\nThe 11 study sites comprise a new compilation of longitudinal tree census records from tropical forest experiments in which defined logging treatments were imposed, and forest recovery was determined through periodic censuses on permanent plots. The sites comprise 9 sites in South America (Argentina: Misiones; Costa Rica: Tirimbina; Brazil: Iracema, Jari, Jenaro Herrera, Moju, Pad Limo, Tapajós Km114; French Guiana: Paracou), 1 site in Africa (Mbaiki in Central African Republic) and 1 site in Asia (SUAS in Malaysia) (Table 1). The sites range in latitude from 27°S to 11°N and in longitude from 84°W to 117°E. They are characterised by a subtropical to tropical climate, with annual precipitation ranging from 1,617 to 3,640 mm and dry seasons lasting from 37 to 177 days (Abatzoglou2018?). Selective logging happened in all sites with X% sites including reduced impact logging practices and X% sites with additional practices. All sites include pre-logging inventories. Depending on the site, plot areas range from 0.25 to 6.25 hectares, with a total sampled area ranging from 7 to 56 hectares (see Table 1). To facilitate comparison, the plots were virtually pooled or subdivided into standard 1-hectare plots. All trees with a diameter at breast height (DBH) above 10 cm (except in Jari where the minimum DBH was 20 cm) were inventoried and then spatialised before botanical identification. Their diameters were regularly measured, with 4 to 30 censuses conducted over 15 to 36 years post-logging. The 11 study sites were selected from a larger pool of 31 sites in tropical forests (see Table SX). However, to ensure correct assessment of lost diversity per plot and the short term dynamics of diversity after logging, we focused on sites with more than one logged plot and several censuses shortly after logging, with a minimum of two censuses, and the presence of pre-logging inventories. Within each site, we focused on logged plots by removing control plots and 1-ha subplots without lost basal area.\n\n\nCode\nknitr::include_graphics(\"figures/sites.png\")\n\n\n\n\n\n\n\n\nFigure 1.1: Figure 1. Global distribution of the 11 study sites.\n\n\n\n\n\nTable 1. Site details, including site name, experiment duration post-logging in years (e.g. not including pre-logging inventories when present), total and logged plot area in hectares, the mean total number of censuses per plot, the minimum diameter of censuses in centimetres, total precipitation in millimetres and the length of the dry season in days.\n\n\n\n\n\n\n\n\n\n\n\n\nSite\nDuration post-logging (yr)\nTotal and logged area (ha)\nCensuses (#)\nMin diameter (cm)\nPrecipitation (mm)\nDry season length (days)\n\n\n\n\nMbaiki\n36\n40 (28)\n30\n10\n1617\n127\n\n\nIracema\n19\n30 (30)\n6\n10\n1903\n131\n\n\nJari\n26\n40 (36)\n7\n20\n2437\n116\n\n\nJenaro Herrera\n15\n9 (7)\n6\n10\n2597\n44\n\n\nMisiones\n20\n18 (14)\n7\n10\n1721\n109\n\n\nMoju\n18\n11 (11)\n4\n10\n2527\n148\n\n\nPad Limo\n20\n28 (28)\n4\n10\n1864\n129\n\n\nParacou\n36\n94 (56)\n22\n10\n2917\n94\n\n\nTapajos Km114\n30\n15 (12)\n21\n10\n1839\n146\n\n\nTirimbina\n31\n9 (9)\n11\n10\n3640\n62\n\n\nSUAS\n23\n20 (16)\n12\n10\n2509\n56",
+    "crumbs": [
+      "Appendices",
+      "Manuscript"
+    ]
+  },
+  {
+    "objectID": "92_msc.html#ecosystem-metrics",
+    "href": "92_msc.html#ecosystem-metrics",
+    "title": "Manuscript",
+    "section": "Ecosystem metrics",
+    "text": "Ecosystem metrics\nFirst, the principal investigator of each study site harmonised the inventory data, taxonomy and units. All the taxonomic information from the original sites was then combined, resulting in 6,678 species names before cleaning. Spurious names were manually identified, after which most species were cleaned using World Flora Online (Borsch2020?) as the reference taxonomic backbone and dealing with misspellings. The remaining unmatched species were manually curated dealing with synonymy, resulting in 4,070 cleaned species names. Data were then aggregated per site using the same procedure, including (i) data cleaning, (ii) diameter corrections, and (iii) calculation of forest diversity and structure metrics. The cleaning process involved removing diameters smaller than the site’s diameter cut-off, eliminating duplicate measurements, addressing multistems, eliminating dead trees and retaining only trees by removing palms, ferns, vines and lianas. Additionally, a single scientific name was assigned to each tree. Diameter corrections involved interpolating missing measurements and smoothing excessive diameter changes. Taper correction was not included as it was found to overcorrect diameter trajectories when using the equations of (Cushman2014?); (Cushman2021?). Forest diversity metrics were computed using raw and rarefied species richness, whereas forest structure metric relied on basal area. We investigated raw species richness, which is the total number of species, which may be biased by the number of stems and the number of trees identified at species level, as well as the expertise of the botanists in space and time. We also investigated rarefied species richness, using a jackknife procedure to build rarefaction curves and to express species richness as equivalent to 100 trees, corrected for variation in the number of stems over time.",
+    "crumbs": [
+      "Appendices",
+      "Manuscript"
+    ]
+  },
+  {
+    "objectID": "92_msc.html#model",
+    "href": "92_msc.html#model",
+    "title": "Manuscript",
+    "section": "Model",
+    "text": "Model\nWe modelled the recovery of species richness over time using a model derived from the common framework for modelling the recovery of disturbed tropical forests (Maurent2023?). The recovery trajectory of species richness over time after disturbance is modelled using a long-term process \\(LTP\\) of recovery and a short-term process \\(STP\\) that allows for intermediate extremes (minimums or maximums) of species richness at intermediate times (Fig. 2). This results in the following equation:\n\\[\n\\log(richness) \\sim N(\\log[\\mu(t)],\\ \\sigma)\n\\]\n\\[\n\\log[\\mu(t)] = \\theta_{plot} \\times [\\phi_{plot} + LTP(t) \\times (1 - \\phi_{plot}) + STP(t)]\n\\]\nWith \\(\\theta_{plot}\\) the plot asymptotic value of species richness fitted against plot predisturbance species richness; \\(\\phi_{plot}\\) the plot remaining value of species richness relative to the plot asymptotic value just after disturbance (e.g. \\((1 - \\phi_{plot})\\) corresponds to disturbance relative intensity); \\(\\mu\\) the mean expected value of species richness in time after disturbance, and \\(\\sigma\\) the unexplained residual variation.\nThe long-term process \\(LTP\\) recovery over time \\(t\\) after disturbance is modelled using an exponential recovery with a constant plot relative recovery rate \\(\\lambda_{plot}\\) as follow:\n\\[\nLTP(t) = 1 - e^{- \\lambda_{plot} \\times t}\n\\]\nThe short-term process \\(STP\\) that allows for intermediate extremes (minimums or maximums) of species richness at intermediate times is modelled using extremes timing parameters at the site level \\(\\tau_{site}\\) and intensity parameters at the plot level \\(\\delta_{plot}\\), as follows:\n\\[\nSTP(t) = \\delta_{plot} \\times \\left(\\frac{t}{\\tau_{site}} \\times e^{1 - \\frac{t}{\\tau_{site}}}\\right)^{2}\n\\]\nWe used hyperlaw normal distributions for parameters \\(\\lambda_{plot}\\) of plot relative recovery rate plot and \\(\\tau_{site}\\) extremes timing parameters at the site level site with means values \\(\\mu_{\\lambda}\\) and \\(\\mu_{\\tau}\\), and variances \\(\\sigma_{\\lambda}\\) and \\(\\sigma_{\\tau}\\). The full model with associated priors is further described in SI note.\nThe relationship between observed basal area loss \\(BA\\ loss\\) and the plot-level intermediate disturbance parameter \\(\\delta_{plot}\\) was tested a posteriori across sites, so that \\(BA\\ loss\\) could not influence plot-level \\(\\delta_{plot}\\) inference. Although the Intermediate Disturbance Hypothesis predicts a hump-shaped (e.g. quadratic) response, we used simple linear regression because our limited sample and relatively low disturbance intensities did not adequately cover the range needed to resolve such a curve. The fitted relationship should therefore be interpreted as a local approximation, possibly of the ascending limb, and not extrapolated to higher intensities.\n\n\nCode\nknitr::include_graphics(\"figures/sites.png\")\n\n\n\n\n\n\n\n\nFigure 1.2: Figure 2. Schematic representation of modelling of species richness over time following a selective logging disturbance. The x-axis represents the number of years post-disturbance. The green lines represent the modelled trajectory of either raw or rarefied species richness. The transparency of the lines represents the height of the intermediate diversity maximums, as described by the intermediate disturbance hypothesis below. The trajectory is modelled using the adapted common framework for modelling recovery in disturbed tropical forests (see the Methods section for details). Here, \\(\\delta_{plot}\\) represents the diversity extremes (minimums or maximums) at the intermediate stage of the recovery trajectory. A positive \\(\\delta_{plot}\\) directly represents the hypothesis H1 that an intermediate maximum of diversity will be observed over time. Similarly, positive relationship between \\(\\delta_{plot}\\) and observed basal area loss \\(BA\\ loss\\) directly represents the hypothesis H2 that the intermediate maximum of diversity is driven by increasing disturbance intensity.\n\n\n\n\n\nWe used a Bayesian method with the Stan language (Carpenter2017?) and the cmdstanr package (Gabry2024?) in the R environment (RCoreTeam2024?) to infer parameters.",
+    "crumbs": [
+      "Appendices",
+      "Manuscript"
+    ]
+  },
+  {
+    "objectID": "92_msc.html#sensitivity-analysis",
+    "href": "92_msc.html#sensitivity-analysis",
+    "title": "Manuscript",
+    "section": "Sensitivity analysis",
+    "text": "Sensitivity analysis\nWe further explored the role of plot area in model sensitivity. For this, we focused on the Paracou and Mbaiki sites, whose original plots are 6.25 and 4 ha respectively, and virtually subdivided them into adjacent plots of 4, 2, 1, 0.5 and 0.25 ha (for reference, the main analyses were conducted using 1-ha virtual plots). We reran the model with rarefied species richness for each size and assessed the sign, significance, strength, and uncertainty of the post hoc linear model with basal area loss \\(BA\\ loss\\).",
+    "crumbs": [
+      "Appendices",
+      "Manuscript"
+    ]
+  },
+  {
+    "objectID": "92_msc.html#temporal-trajectories-of-species-richness-following-logging",
+    "href": "92_msc.html#temporal-trajectories-of-species-richness-following-logging",
+    "title": "Manuscript",
+    "section": "Temporal trajectories of species richness following logging",
+    "text": "Temporal trajectories of species richness following logging\nSpecies richness trajectories following selective logging varied across plots and study sites, with contrasting patterns emerging from raw and rarefied species richness estimates (Fig. 3). The hierarchical recovery model captured these temporal dynamics across the 11 study sites, accounting for both long-term recovery and intermediate deviations from the expected recovery trajectory. Across sites, species richness did not recover uniformly or monotonically after logging. Instead, the model identified both temporary increases and temporary decreases during recovery, whose magnitude and direction varied among plots and sites. Increases were detected in 89 cases for rarefied richness (9 significant) and 134 for raw richness (26 significant), while decreases were detected in 122 cases for rarefied richness (10 significant) and 77 for raw richness (24 significant). These intermediate dynamics were apparent in both raw and rarefied species richness, although the strength of the patterns differed between metrics.\n\n\nCode\nknitr::include_graphics(\"figures/trajectories.png\")\n\n\n\n\n\n\n\n\nFigure 2.1: Figure 3. The trajectories of species richness response over time following a selective logging disturbance are shown across continents, sites and plots. The x-axis represents the number of years post-disturbance and the y-axis represents either rarefied (left) or raw (right) species richness. The lines represent the modelled recovery trajectories, while the points show the observations.",
+    "crumbs": [
+      "Appendices",
+      "Manuscript"
+    ]
+  },
+  {
+    "objectID": "92_msc.html#relationship-between-disturbance-intensity-and-intermediate-species-richness",
+    "href": "92_msc.html#relationship-between-disturbance-intensity-and-intermediate-species-richness",
+    "title": "Manuscript",
+    "section": "Relationship between disturbance intensity and intermediate species richness",
+    "text": "Relationship between disturbance intensity and intermediate species richness\nThe magnitude of intermediate changes in species richness, for raw richness, was related to logging intensity, as measured by the proportion of basal area removed (Fig. 4). The relationship between basal area loss and intermediate species richness deviations was examined for both raw and rarefied species richness. The direction and strength of this relationship differed between raw and rarefied richness. In particular, increasing logging intensity was associated with stronger intermediate increases in species richness for raw species richness (slope = 0.544, p&lt;0.001, R2=0.15, n=211) but not for rarefied species richness (slope = 0.0436, p=0.287, R2&lt;0.01, n=211). The relationship also varied among study sites (Fig. S1), indicating that the response of tree diversity to logging intensity was not fully consistent across tropical forests. The sensitivity analysis conducted at Paracou and Mbaiki further explored the influence of plot size on the relationship between logging intensity and intermediate changes in rarefied species richness (Fig. S2). The estimated relationships remained consistent across spatial scales, suggesting that this relationship is robust to plot size at these two sites.\n\n\nCode\nknitr::include_graphics(\"figures/regression_global.png\")\n\n\n\n\n\n\n\n\nFigure 2.2: Figure 4. Relationships of species richness intermediate increase or decrease with disturbance intensity. The x-axis represents the disturbance intensity with basal area lost (BA loss in %) and the y-axis represents the relative intermediate increase or decrease of species richness after logging for either rarefied (left) or raw (right) species richness. The lines represent the modelled linear regression, while the points show the observations per plot and sites. See Fig. S1 for regression per site and Fig. S2 for a sensitivity analysis of the plot size effect with Paracou and Mbaiki.",
+    "crumbs": [
+      "Appendices",
+      "Manuscript"
+    ]
+  },
+  {
+    "objectID": "92_msc.html#timing-of-intermediate-species-richness-deviations-and-sensitivity-to-plot-size",
+    "href": "92_msc.html#timing-of-intermediate-species-richness-deviations-and-sensitivity-to-plot-size",
+    "title": "Manuscript",
+    "section": "Timing of intermediate species richness deviations and sensitivity to plot size",
+    "text": "Timing of intermediate species richness deviations and sensitivity to plot size\nThe timing of intermediate species richness deviations varied among study sites (Fig. 5). Model estimates revealed differences in the timing of intermediate maxima or minima across sites, with associated uncertainty intervals indicating variable levels of confidence in these estimates. However, most timing overlapped the 30-year reference interval corresponding to the mean timing of second logging cycles in forest concessions.\n\n\nCode\nknitr::include_graphics(\"figures/tau.png\")\n\n\n\n\n\n\n\n\nFigure 2.3: Figure 5. Timing of species richness intermediate increase or decrease in years. Each line represents the inferred timing of rarefied species richness intermediate increase or decrease per site in years with points representing the median value, thick line the 50% confidence interval and thin line the 90% confidence interval. The 30 years vertical line represents the mean timing of second logging cycles of forest concessions in the countries of the experiments.",
+    "crumbs": [
+      "Appendices",
+      "Manuscript"
+    ]
+  },
+  {
+    "objectID": "98_meeting.html",
+    "href": "98_meeting.html",
     "title": "Meetings",
     "section": "",
     "text": "26/09/11 - SUAS?\nThis appendix can be used to take notes from meetings.\nCamille & Sylvain\nFollowing discussions about SUAS’s addition to the dataset, we decided to remove the delta linear regression that linked the plots together in a hyperlaw. Instead, we will perform post hoc linear regression, first quickly and then with uncertainty transmission. Doing so, we hope that SUAS won’t interfere with other super sites, such as Paracou. The analysis of the level of indetermination should be maintained for discussion purposes. The message seems to indicate a positive relationship when not accounting for rarefaction, suggesting an artefact from the increasing number of stems, but there is still a slight positive effect when accounting for it (to check if still the case). The results and discussion will be enriched by the spatial sensitivity analysis of Paracou and Mbaiki, which should be updated with post hoc linear regression with uncertainty transmission for consistency.",
@@ -236,8 +357,8 @@
     ]
   },
   {
-    "objectID": "97_meeting.html#kick-off",
-    "href": "97_meeting.html#kick-off",
+    "objectID": "98_meeting.html#kick-off",
+    "href": "98_meeting.html#kick-off",
     "title": "Meetings",
     "section": "24/04/10 - Kick-off",
     "text": "24/04/10 - Kick-off\nNatalia, David, Geno, Mithila, Sylvain\n\nWe need to standardise biodiversity variation across sites for comparisons because base diversity will vary biogeographically. Same for logging intensity.\nWe can compare post-logging biodiversity state / trajectory to either prelogging inventories or control plots. In preliminary analyses we wish to do all.\n! We need to take care not to overstep with the second group about recovery rates !\nFor that we will focus on biodiversity more in depth including richness, evenness, composition, functional diversity, even phylogenetic diversity?\nWe need to find what we will add to the current literature, so we have a need of review\nNext tasks are:\n\nMore literature review, knowing that Mithila is working on a general review (we will use a folder on the drive to share articles and the literature chapter of this book to list relevant references and maybe summarise a bit of ideas)\nDeveloping the ideas\nDeveloping the data (Sylvain’s suggestion)\nLearn Git / GitHub / …\n\nNewt meeting should be held after the GitHub course. We aim at bimonthly meeting knowing that some month might be more complicated due to holidays.",
@@ -247,8 +368,8 @@
     ]
   },
   {
-    "objectID": "97_meeting.html#conceptual-framework",
-    "href": "97_meeting.html#conceptual-framework",
+    "objectID": "98_meeting.html#conceptual-framework",
+    "href": "98_meeting.html#conceptual-framework",
     "title": "Meetings",
     "section": "24/06/04 - Conceptual framework",
     "text": "24/06/04 - Conceptual framework\nDavid, Geno, Mithila, Sylvain\n\nDavid: Disturbing hypotheses in tropical forests by Sheil and Burlsem 2003 = &gt; Intermediate Disturbance Hypotheses (IDH) Fig 1. varying with time, frequency, and size/intesnity + multiple scales and structure but a signle underlying hpothesis\nDavid: Molino & Sabatier 2021 =&gt; some evidences\nMithila: available data for exploration from Lucas, Geno, Géraldine and Irié\nGeno: Add phylogenetic diveristy and is there a limit of IDH for very rich forest, at least for richness?\nDavid: ++ phylogenetic diversity\nMithila: meetings every two weeks Tuesday 2 pm CET\nDavid: with a precise objective and even if only two of us",
@@ -258,8 +379,8 @@
     ]
   },
   {
-    "objectID": "97_meeting.html#conceptual-framework-1",
-    "href": "97_meeting.html#conceptual-framework-1",
+    "objectID": "98_meeting.html#conceptual-framework-1",
+    "href": "98_meeting.html#conceptual-framework-1",
     "title": "Meetings",
     "section": "24/07/16- Conceptual framework",
     "text": "24/07/16- Conceptual framework\nDavid, Geno, Verginia, Sylvain\n\nrecap of the meeting of July 2nd where Mithila shared some figures and how some data do not make sense-more information is needed from the Site PIs, some of the harmonized data are still not in the desired format; maybe an extra step is needed between harmonized and the aggregated data\nDavid started to write the framework with support from Geno–&gt; see ideas\ndiscussion on what meta data is needed to continue the analysis; To Do: List what meta data is needed and communicate this to the site PIs or other\nVerginia shared two documents via email from past TmFO meetings; one concerns meta data from sites and the other is a word doc of data analysis for a biodiversity study, the research questions in the protocol can support this analysis\nstart listing the different diversity measures/parameters to take into account for the analysis\nResearch questions can be further expanded to more specific research questions; also include main objectives of the study\nSylvan shared paper by Mirabel et al 2020, on what graphs we expect from the analysis, see email with attached paper\nGeno will or already shared additional data of the data set with Mithila, concerns logging information\nHow to define logging damage, what parameters will be used\nwhat will be used relative measure of diversity or absolute measure of diversity?",
@@ -269,8 +390,8 @@
     ]
   },
   {
-    "objectID": "97_meeting.html#wk4-d3-morning",
-    "href": "97_meeting.html#wk4-d3-morning",
+    "objectID": "98_meeting.html#wk4-d3-morning",
+    "href": "98_meeting.html#wk4-d3-morning",
     "title": "Meetings",
     "section": "25/06/25- WK4 D3 Morning",
     "text": "25/06/25- WK4 D3 Morning\n\narea effect exploration with Mbaiki and Paracou\ntime effect exploration with Mbaiki and Paracou\ntest the forest “stability” before logging based on pre-logging community differences between big and small trees (taxonomic and functional composition, wood density for pioneers)\ndiscuss validation of H1\ndiscuss questioning of H2\nthe fact that Paracou as a strong signal but not Mbaiki point toward not only experimental / methodological issues but also true differences\nmodel: null intercept\nmodel: quadratic\nmore diversity level order 0, 1, 2\nexplore: plot area, minimum diameter, thinning, experimental set-up in general",
@@ -280,25 +401,14 @@
     ]
   },
   {
-    "objectID": "97_meeting.html#wk4-d4-morning",
-    "href": "97_meeting.html#wk4-d4-morning",
+    "objectID": "98_meeting.html#wk4-d4-morning",
+    "href": "98_meeting.html#wk4-d4-morning",
     "title": "Meetings",
     "section": "26/06/25- WK4 D4 Morning",
     "text": "26/06/25- WK4 D4 Morning\n\nAnalyses\n\nCESAB data analyst for sensitivity analyses area? timing (frequency and resolution)? and taxonomic resolution? =&gt; Toward a methodological paper? (CESAB?)\nTest forest maturity (Sylvain)\nModel: nul intercept and quadratic free site or global scale (Sylvain)\nDiversity: species 0 (Sylvain)\nExploring experimental variables link to delta and gamma (also determination levels)\nExploring coefficient of variation along phi for delta (all sites?)\nQuantile quadratic regression of delta vs phiba across sites =&gt; do we have more variation at intermediate disturbances\nMaturity vs. disturbance\n\nfrom harmonized data with pre-logging inventories\nexplore quantiles versus number of trees\ncompute composition differences taxonomic, functional, especially WD\nestimate the log-normal mod to see other index of disturbance, can we standardise including minimum diameter\nshare with all groups\nalso use controls\n\n\nWriting\n\nMessages\n\nSome sites supports H1 (time hump), especially in sites with more data and where we are more confident\nMessage for H2 to be built upon results on experimental details, forest maturity test and maybe area sensitivity exploration, taxonomic resolution / identification level\n\nTarget: more theoretical than applied ecology, for the moment the message is not strong enough for a letter style but we need to see if the message get stronger or not (GCB, JoE)\nIntro: David draft a plan?\nM&M: Sylvain\nResults: Sylvain\nSI: Sylvain\nAuthors\n\nNeed to be discussed with the 6 of us\nGeno & Andes less in favour for leading\nDavid opened but time question for leading\nSylvain is opened on leading and might have the time needed in the fall\nOrder of circles: working group with section contribution, data & analyses vs. core bioforest, extended, TmFO\nLet’s see second, third, senior, and co-etc later\nLet’s continue the discussion in online meeting and keep it open\n\nReferences: most relevant articles in a folder with the draft\nTimetable\n\nKeep whole group regular meetings:\n\nfixed dates once a month, second Tuesday of the month (10am Geno, 1pm David, 2pm Sylvain, 7pm Andes)\ncheck availability at the previous before\nin parallel more frequent meetings in subgroups\nexchanges by emails\npre-defined orders of the day\n\nDraft for sharing for the 5th Workshop (April)\nStart the plan and core ideas asap\nStart drafing in the end of September / October\nAnalyses well advanced by September / October\nNext meeting 9th of September: new results, introduction draft, & authors\n\nBefore September:\n\nGeno: M&M sections, results figures\nDavid: intro draft\nSylvain: analyses, M&M, results\nAll: discuss last results (mails)\n\nDiscussion: later\nAbstract: later\nOther papers: methodological, functional diversity, … =&gt; put them in the BioForest table",
     "crumbs": [
       "Appendices",
       "Meetings"
-    ]
-  },
-  {
-    "objectID": "99_references.html",
-    "href": "99_references.html",
-    "title": "References",
-    "section": "",
-    "text": "Abatzoglou, John T., Solomon Z. Dobrowski, Sean A. Parks, and Katherine\nC. Hegewisch. 2018. “TerraClimate, a High-Resolution Global\nDataset of Monthly Climate and Climatic Water Balance from\n19582015.” Scientific Data 5 (1). https://doi.org/10.1038/sdata.2017.191.\n\n\nMaurent, Eliott, Bruno Hérault, Camille Piponiot, et al. 2023. “A\nCommon Framework to Model Recovery in Disturbed Tropical\nForests.” Ecological Modelling 483 (September): 110418.\nhttps://doi.org/10.1016/j.ecolmodel.2023.110418.",
-    "crumbs": [
-      "Appendices",
-      "References"
     ]
   }
 ]

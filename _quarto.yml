@@ -13,8 +13,9 @@ book:
     - 31_raw_richness.qmd
     - 40_sensitivity.qmd
   appendices:
-    - 96_figures.qmd
-    - 97_meeting.qmd
+    - 91_figures.qmd
+    - 92_msc.qmd
+    - 98_meeting.qmd
     - 99_references.qmd
 
 bibliography: references.bib

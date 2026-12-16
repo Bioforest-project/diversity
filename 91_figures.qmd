@@ -7,6 +7,7 @@ Forge to prepare manuscript figures.
 #| warning: false
 library(tidyverse)
 library(cmdstanr)
+library(sf)
 ```
 
 ```{r data_prep}
@@ -53,6 +54,50 @@ list(Raw = trajectories_raw, Rarefied = trajectories_rar) |>
 list(Raw = pars_p_raw, Rarefied = pars_p_rar) |> 
   bind_rows(.id = "type") |> 
   write_tsv("data/derived_data/pars.tsv")
+```
+
+## Sites
+
+```{r sites}
+#| message: false
+#| warning: false
+#| fig-width: 8
+#| fig-height: 4
+#| fig-cap: "Fig 1. Global distribution of the 11 study sites."
+sites <- read_tsv("data/derived_data/data.tsv") |> 
+  select(site) |> 
+  unique()
+sites <- googlesheets4::read_sheet("https://docs.google.com/spreadsheets/d/1fq2owxMBLBwwibcdw2uQQFxnIhsMbaH4Qcj_xUwVvSQ/edit?gid=0#gid=0", col_types = "c") |> 
+  filter(site %in% c(sites$site, "Pad Limo Jatoba")) |> 
+  select(site, latitude, longitude) |> 
+  group_by(site) |> 
+  mutate_all(as.numeric) |> 
+  summarise_all(mean, na.rm = TRUE) |> 
+  mutate(site = ifelse(site == "Pad Limo Jatoba", "PAD Limo", site)) |> 
+  mutate(site = ifelse(site == "Tapajos Km114", "Tapajos", site)) |> 
+  st_as_sf(coords = c("longitude", "latitude"), crs = 4326)
+bg <- maptiles::get_tiles(st_as_sfc(st_bbox(sites)),
+                          provider = "Esri.WorldImagery", zoom = 4)
+g <- ggplot(sites) +
+  tidyterra::geom_spatraster_rgb(data = bg, alpha = .8) +
+  ggrepel::geom_text_repel(
+    data = sites, aes(label = site, geometry = geometry), 
+    stat = "sf_coordinates"
+  ) +
+  geom_sf() +
+  coord_sf() +
+  theme_bw() +
+  xlab("Longitude") +
+  ylab("Latitude")
+
+cowplot::save_plot("figures/sites.png",
+                   plot = g,
+                   base_width = 8,
+                   base_height = 4,
+                   dpi = 300,
+                   bg = "white"
+)
+g
 ```
 
 ## Trajectories
